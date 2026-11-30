@@ -1,0 +1,46 @@
+{
+	"name": "@gatilab/emdash-r2-files",
+	"version": "0.1.0",
+	"description": "R2 files for EmDash: a media provider and admin Files page for downloads the core library refuses (ZIP, DOCX, XLSX, PPTX, CSV, sanitized SVG), served from your own R2 bucket, with a content usage index and legacy-file rescue.",
+	"type": "module",
+	"main": "./src/index.ts",
+	"types": "./src/index.ts",
+	"exports": {
+		".": "./src/index.ts",
+		"./core": "./src/core/index.ts",
+		"./provider-runtime": "./src/provider-runtime.ts",
+		"./admin": "./src/admin/index.tsx",
+		"./package.json": "./package.json"
+	},
+	"files": ["src", "README.md", "CHANGELOG.md", "LICENSE"],
+	"sideEffects": false,
+	"keywords": ["emdash", "emdash-plugin", "astro", "r2", "cloudflare", "media", "downloads", "media-provider", "svg"],
+	"author": "Gatilab (https://gatilab.com)",
+	"license": "MIT",
+	"scripts": {
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"typecheck": "tsc --noEmit",
+		"prepublishOnly": "pnpm typecheck && pnpm test"
+	},
+	"peerDependencies": {
+		"@cloudflare/kumo": "^2.6.0",
+		"astro": "^7.0.0",
+		"emdash": "^1.6.0",
+		"react": ">=19.0.0"
+	},
+	"devDependencies": {
+		"@cloudflare/kumo": "2.6.0",
+		"@types/node": "^24.0.0",
+		"@types/react": "^19.2.0",
+		"astro": "^7.3.2",
+		"emdash": "^1.6.0",
+		"react": "19.2.4",
+		"react-dom": "19.2.4",
+		"typescript": "^6.0.3",
+		"vitest": "4.1.10"
+	},
+	"publishConfig": { "access": "public" },
+	"repository": { "type": "git", "url": "git+https://github.com/gatilab/emdash-r2-files.git" },
+	"packageManager": "pnpm@11.9.0+sha512.bd682d5d03fe525ef7c9fd6780c6884d1e756ac4c9c9fe00c538782824310dcf90e3ddc4f53835f06dfaebd5085e41855e0bcbb3b60de2ac5bbab89e5036f03b"
+}
