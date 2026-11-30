@@ -43,6 +43,20 @@ function thumbnail(key: string, o: ResolvedOptions, width = 320): string {
 	return iconDataUri(key);
 }
 
+/**
+ * Item ids are bucket keys with slashes. EmDash's `/media/providers/<id>/<itemId>`
+ * route hands the path segment over still URL-encoded (`static%2Ffiles%2F...`),
+ * so decode it before checking it. Keys never contain a literal `%`.
+ */
+function keyFromId(id: string): string {
+	if (!id.includes("%")) return id;
+	try {
+		return decodeURIComponent(id);
+	} catch {
+		return id;
+	}
+}
+
 /** Cursor is the offset into the newest-first list, as a string. */
 function offsetFrom(cursor?: string): number {
 	const n = Number(cursor);
@@ -72,8 +86,9 @@ export function createR2FilesProvider(options: R2FilesOptions): MediaProvider {
 		},
 
 		async get(id: string) {
-			if (!isSafeKey(id, readable)) return null;
-			const head = await (await bucket()).head(id);
+			const key = keyFromId(id);
+			if (!isSafeKey(key, readable)) return null;
+			const head = await (await bucket()).head(key);
 			return head ? toItem(toRecord(head, o), o) : null;
 		},
 
@@ -89,8 +104,9 @@ export function createR2FilesProvider(options: R2FilesOptions): MediaProvider {
 		},
 
 		async delete(id: string) {
-			if (!isSafeKey(id, readable)) throw new Error("Not a file this provider manages");
-			await (await bucket()).delete(id);
+			const key = keyFromId(id);
+			if (!isSafeKey(key, readable)) throw new Error("Not a file this provider manages");
+			await (await bucket()).delete(key);
 		},
 
 		getEmbed(value: MediaValue, embed?: EmbedOptions): EmbedResult {

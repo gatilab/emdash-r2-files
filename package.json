@@ -1,6 +1,6 @@
 {
 	"name": "@gatilab/emdash-r2-files",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "R2 files for EmDash: a media provider and admin Files page for downloads the core library refuses (ZIP, DOCX, XLSX, PPTX, CSV, sanitized SVG), served from your own R2 bucket, with a content usage index and legacy-file rescue.",
 	"type": "module",
 	"main": "./src/index.ts",

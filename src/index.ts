@@ -34,7 +34,7 @@ import { createRoutes, cronScan, ensureCron } from "./server/routes.js";
 import { STORAGE } from "./server/usage.js";
 
 export const PLUGIN_ID = "r2-files";
-export const PLUGIN_VERSION = "0.1.0";
+export const PLUGIN_VERSION = "0.1.1";
 export const PACKAGE_NAME = "@gatilab/emdash-r2-files";
 
 /** Descriptor for the `plugins` array of the `emdash()` integration. */

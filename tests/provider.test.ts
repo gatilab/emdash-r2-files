@@ -96,6 +96,16 @@ describe("provider", () => {
 		expect(doc.src.startsWith("data:image/svg+xml")).toBe(true);
 	});
 
+	it("accepts URL-encoded keys from the provider item route", async () => {
+		const p = createR2FilesProvider(opts);
+		const item = await p.upload!({ file: file("kit.zip", "z"), filename: "kit.zip" });
+		const encoded = encodeURIComponent(item.id);
+		expect((await p.get!(encoded))?.id).toBe(item.id);
+		await p.delete!(encoded);
+		expect(bucket.objects.has(item.id)).toBe(false);
+		await expect(p.delete!(encodeURIComponent("static/files/../x"))).rejects.toThrow();
+	});
+
 	it("won't read or delete outside managed prefixes", async () => {
 		const p = createR2FilesProvider(opts);
 		expect(await p.get!("secret/key")).toBeNull();

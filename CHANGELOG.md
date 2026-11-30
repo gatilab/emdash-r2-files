@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1 (2026-11-30)
+
+- Fix: GET and DELETE on `/_emdash/api/media/providers/r2-files/<key>` now work. EmDash passes the item id still URL-encoded, so keys with slashes were rejected (404 on GET, 500 on DELETE).
+
 ## 0.1.0 (2026-11-30)
 
 - Media provider: a Files tab in the media picker, uploads through `/_emdash/api/media/providers/r2-files`, rendering with `?w=` resizing for raster images.
